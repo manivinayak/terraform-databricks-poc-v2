@@ -1,6 +1,10 @@
-resource_group      = "rg-kiewit-shared-platform"
-location            = "eastus"
-environment         = "dev"
+# The 3 Logical Resource Groups
+rg_network    = "rg-kiewit-dev-network"
+rg_storage    = "rg-kiewit-dev-storage"
+rg_databricks = "rg-kiewit-dev-databricks"
+
+location      = "eastus"
+environment   = "dev"
 
 # Networking CIDR Ranges
 vnet_cidr           = "10.0.0.0/16"
