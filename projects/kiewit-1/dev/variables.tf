@@ -1,6 +1,21 @@
-# 1. Bucket for SQL Warehouses
+# ---------------------------------------------------------
+# 1. Core Variables (These were missing/undeclared)
+# ---------------------------------------------------------
+variable "rg_databricks" {
+  type        = string
+  description = "The name of the resource group containing the Databricks workspace"
+}
+
+variable "environment" {
+  type        = string
+  description = "The environment prefix (e.g., dev, qa, prod)"
+}
+
+# ---------------------------------------------------------
+# 2. Dynamic Compute Variables
+# ---------------------------------------------------------
 variable "sql_warehouses" {
-  description = "Configurations for Serverless SQL Warehouses"
+  description = "A map of configurations for Databricks Serverless SQL Warehouses"
   type = map(object({
     cluster_size     = string
     auto_stop_mins   = number
@@ -9,7 +24,6 @@ variable "sql_warehouses" {
   default = {}
 }
 
-# 2. Bucket for All-Purpose Compute Clusters
 variable "databricks_clusters" {
   description = "Configurations for All-Purpose Interactive Clusters"
   type = map(object({
