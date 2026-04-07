@@ -10,7 +10,7 @@ resource "azurerm_storage_account" "unity" {
 
 # 2. Medallion Layer Containers + Catalog Container
 resource "azurerm_storage_data_lake_gen2_filesystem" "layers" {
-  for_each           = toset(["catalog", "bronze", "silver", "gold"])
+  for_each           = toset(["bronze", "silver", "gold"])
   name               = each.key
   storage_account_id = azurerm_storage_account.unity.id
 }
