@@ -1,5 +1,6 @@
 name: TBD Automated Pipeline (POC)
 
+# Triggers automatically when code is pushed/merged to the trunk (main)
 on:
   push:
     branches:
@@ -23,8 +24,8 @@ env:
   ARM_USE_OIDC: true  # Tells Terraform to use the passwordless token
 
   # 2. Terraform State Backend Variables
-  TF_STATE_RG: "tf-state-rg"
-  TF_STATE_STORAGE: "tfstatenm"
+  TF_STATE_RG: "rg-terraform-state"
+  TF_STATE_STORAGE: "stterraformstate001"
   TF_STATE_CONTAINER: "tfstate"
 
 jobs:
@@ -41,21 +42,31 @@ jobs:
       - name: Terraform Init & Apply (Global Dev)
         working-directory: global-dev
         run: |
-          terraform init -backend-config="key=global-dev.tfstate"
-          terraform apply -auto-approve
+          terraform init -input=false \
+            -backend-config="resource_group_name=${{ env.TF_STATE_RG }}" \
+            -backend-config="storage_account_name=${{ env.TF_STATE_STORAGE }}" \
+            -backend-config="container_name=${{ env.TF_STATE_CONTAINER }}" \
+            -backend-config="key=global-dev.tfstate"
+            
+          terraform apply -auto-approve -input=false
 
       - name: Terraform Init & Apply (Project Dev)
         working-directory: projects/kiewit-1/dev 
         run: |
-          terraform init -backend-config="key=kiewit1-dev.tfstate"
-          terraform apply -auto-approve
+          terraform init -input=false \
+            -backend-config="resource_group_name=${{ env.TF_STATE_RG }}" \
+            -backend-config="storage_account_name=${{ env.TF_STATE_STORAGE }}" \
+            -backend-config="container_name=${{ env.TF_STATE_CONTAINER }}" \
+            -backend-config="key=kiewit1-dev.tfstate"
+            
+          terraform apply -auto-approve -input=false
 
   # ==========================================
   # STAGE 2: DEPLOY TO PROD
   # ==========================================
   deploy-prod:
     name: 2. Deploy PROD
-    needs: deploy-dev # Waits for DEV to finish successfully
+    needs: deploy-dev # Waits for DEV to finish successfully before starting
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v3
@@ -64,11 +75,21 @@ jobs:
       - name: Terraform Init & Apply (Global Prod)
         working-directory: global-prod
         run: |
-          terraform init -backend-config="key=global-prod.tfstate"
-          terraform apply -auto-approve
+          terraform init -input=false \
+            -backend-config="resource_group_name=${{ env.TF_STATE_RG }}" \
+            -backend-config="storage_account_name=${{ env.TF_STATE_STORAGE }}" \
+            -backend-config="container_name=${{ env.TF_STATE_CONTAINER }}" \
+            -backend-config="key=global-prod.tfstate"
+            
+          terraform apply -auto-approve -input=false
 
       - name: Terraform Init & Apply (Project Prod)
         working-directory: projects/kiewit-1/prod 
         run: |
-          terraform init -backend-config="key=kiewit1-prod.tfstate"
-          terraform apply -auto-approve
+          terraform init -input=false \
+            -backend-config="resource_group_name=${{ env.TF_STATE_RG }}" \
+            -backend-config="storage_account_name=${{ env.TF_STATE_STORAGE }}" \
+            -backend-config="container_name=${{ env.TF_STATE_CONTAINER }}" \
+            -backend-config="key=kiewit1-prod.tfstate"
+            
+          terraform apply -auto-approve -input=false
