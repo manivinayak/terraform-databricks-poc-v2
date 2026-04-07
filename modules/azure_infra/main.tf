@@ -21,7 +21,11 @@ resource "azurerm_databricks_workspace" "this" {
   resource_group_name = var.rg_databricks
   location            = var.location
   sku                 = "premium"
-
+ 
+  timeouts {
+    create = "60m" # Tell Terraform to wait up to an hour before giving up
+    update = "60m"
+  }
   custom_parameters {
     no_public_ip        = true
     virtual_network_id  = var.vnet_id

@@ -1,9 +1,9 @@
-environment         = "dev"
+environment         = "dev-v2"
 location            = "eastus"
 
-rg_network          = "rg-kiewit-dev-network"
-rg_storage          = "rg-kiewit-dev-storage"
-rg_databricks       = "rg-kiewit-dev-databricks"
+rg_network          = "rg-kiewit-dev-network-v2"
+rg_storage          = "rg-kiewit-dev-storage-v2"
+rg_databricks       = "rg-kiewit-dev-databricks-v2"
 
 # Dev gets a smaller IP range
 vnet_cidr           = "10.1.0.0/16"  
