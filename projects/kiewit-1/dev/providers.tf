@@ -17,6 +17,3 @@ provider "azurerm" {
   features {} 
   use_oidc = true
 }
-
-# The Databricks provider uses the URL discovered in main.tf
-provider "databricks" {}
