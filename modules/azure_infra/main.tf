@@ -1,6 +1,6 @@
 # 1. ADLS Gen2 Storage Account (Deploys to rg_storage)
 resource "azurerm_storage_account" "unity" {
-  name                     = "st${replace(var.prefix, "-", "")}unity"
+  name                     = "stkw${replace(var.prefix, "-", "")}unity"
   resource_group_name      = var.rg_storage
   location                 = var.location
   account_tier             = "Standard"
@@ -21,16 +21,16 @@ resource "azurerm_databricks_workspace" "this" {
   resource_group_name = var.rg_databricks
   location            = var.location
   sku                 = "premium"
- 
+
   timeouts {
     create = "60m" # Tell Terraform to wait up to an hour before giving up
     update = "60m"
   }
   custom_parameters {
-    no_public_ip        = true
-    virtual_network_id  = var.vnet_id
-    public_subnet_name  = var.public_subnet
-    private_subnet_name = var.private_subnet
+    no_public_ip                                         = true
+    virtual_network_id                                   = var.vnet_id
+    public_subnet_name                                   = var.public_subnet
+    private_subnet_name                                  = var.private_subnet
     public_subnet_network_security_group_association_id  = var.public_subnet_nsg_association_id
     private_subnet_network_security_group_association_id = var.private_subnet_nsg_association_id
   }
