@@ -1,6 +1,6 @@
 name: TBD Automated Pipeline (POC)
 
-# Triggers automatically when code is pushed/merged to the trunk (main)
+# Triggers automatically when code is pushed/merged to the trunk (main).
 on:
   push:
     branches:
