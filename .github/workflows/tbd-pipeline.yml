@@ -10,8 +10,8 @@ on:
 # 🔐 REQUIRED FOR AZURE OIDC AUTHENTICATION
 # ---------------------------------------------------------
 permissions:
-  id-token: write   # Allows GitHub to request an OIDC token from Azure
-  contents: read    # Allows GitHub Actions to read your repository code
+  id-token: write # Allows GitHub to request an OIDC token from Azure
+  contents: read # Allows GitHub Actions to read your repository code
 
 # ---------------------------------------------------------
 # 🌍 GLOBAL ENVIRONMENT VARIABLES
@@ -21,16 +21,16 @@ env:
   ARM_CLIENT_ID: ${{ secrets.AZURE_CLIENT_ID }}
   ARM_SUBSCRIPTION_ID: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
   ARM_TENANT_ID: ${{ secrets.AZURE_TENANT_ID }}
-  ARM_USE_OIDC: true  # Tells Terraform to use the passwordless token
+  ARM_USE_OIDC: true # Tells Terraform to use the passwordless token
 
   # 2. Terraform State Backend Variables
   TF_STATE_RG: "tf-state-rg"
-  TF_STATE_STORAGE: "tfstatenm"
+  TF_STATE_STORAGE: "tfstate832311"
   TF_STATE_CONTAINER: "tfstate"
 
 jobs:
   # ==========================================
-  # STAGE 1: DEPLOY TO DEV 
+  # STAGE 1: DEPLOY TO DEV
   # ==========================================
   deploy-dev:
     name: 1. Deploy DEV
@@ -59,7 +59,7 @@ jobs:
           terraform apply -auto-approve -input=false
 
       - name: Terraform Init & Apply (Project Dev)
-        working-directory: projects/kiewit-1/dev 
+        working-directory: projects/kiewit-1/dev
         run: |
           terraform init -input=false \
             -backend-config="resource_group_name=${{ env.TF_STATE_RG }}" \
@@ -100,7 +100,7 @@ jobs:
           terraform apply -auto-approve -input=false
 
       - name: Terraform Init & Apply (Project Prod)
-        working-directory: projects/kiewit-1/prod 
+        working-directory: projects/kiewit-1/prod
         run: |
           terraform init -input=false \
             -backend-config="resource_group_name=${{ env.TF_STATE_RG }}" \
