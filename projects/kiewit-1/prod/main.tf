@@ -43,4 +43,5 @@ resource "databricks_cluster" "interactive" {
   node_type_id            = each.value.node_type_id
   autotermination_minutes = each.value.autotermination_minutes
   num_workers             = each.value.num_workers
+  data_security_mode      = "USER_ISOLATION"
 }

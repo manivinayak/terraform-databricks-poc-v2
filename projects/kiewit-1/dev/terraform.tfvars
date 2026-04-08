@@ -10,8 +10,8 @@ sql_warehouses = {
 databricks_clusters = {
   "poc-minimal-cluster" = {
     spark_version           = "14.3.x-scala2.12"
-    node_type_id            = "Standard_DS3_v2" # Uses 4 cores per VM
-    num_workers             = 1                 # 1 Worker + 1 Driver = 8 Cores Total
-    autotermination_minutes = 15                # Aggressive shutdown to save free credits!
+    node_type_id            = "Standard_D4s_v3" # 4 vCPUs
+    num_workers             = 1                 # Driver + 1 Worker = 8 vCPUs Total
+    autotermination_minutes = 15
   }
 }
