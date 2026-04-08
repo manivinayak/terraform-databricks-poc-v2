@@ -24,8 +24,8 @@ env:
   ARM_USE_OIDC: true  # Tells Terraform to use the passwordless token
 
   # 2. Terraform State Backend Variables
-  TF_STATE_RG: "rg-terraform-state"
-  TF_STATE_STORAGE: "stterraformstate001"
+  TF_STATE_RG: "tf-state-rg"
+  TF_STATE_STORAGE: "tfstatenm"
   TF_STATE_CONTAINER: "tfstate"
 
 jobs:
