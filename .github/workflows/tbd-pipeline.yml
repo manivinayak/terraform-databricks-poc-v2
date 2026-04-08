@@ -1,6 +1,6 @@
 name: TBD Automated Pipeline (POC)
 
-# Triggers automatically when code is pushed/merged to the trunk (main).
+# Triggers automatically when code is pushed/merged to the trunk (main)
 on:
   push:
     branches:
@@ -24,8 +24,8 @@ env:
   ARM_USE_OIDC: true  # Tells Terraform to use the passwordless token
 
   # 2. Terraform State Backend Variables
-  TF_STATE_RG: "tf-state-rg"
-  TF_STATE_STORAGE: "tfstatenm"
+  TF_STATE_RG: "rg-terraform-state"
+  TF_STATE_STORAGE: "stterraformstate001"
   TF_STATE_CONTAINER: "tfstate"
 
 jobs:
@@ -38,6 +38,14 @@ jobs:
     steps:
       - uses: actions/checkout@v3
       - uses: hashicorp/setup-terraform@v2
+
+      # 🔐 AZURE LOGIN (Required for Databricks Provider)
+      - name: Azure Login (OIDC)
+        uses: azure/login@v2
+        with:
+          client-id: ${{ secrets.AZURE_CLIENT_ID }}
+          tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+          subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
 
       - name: Terraform Init & Apply (Global Dev)
         working-directory: global-dev
@@ -71,6 +79,14 @@ jobs:
     steps:
       - uses: actions/checkout@v3
       - uses: hashicorp/setup-terraform@v2
+
+      # 🔐 AZURE LOGIN (Required for Databricks Provider)
+      - name: Azure Login (OIDC)
+        uses: azure/login@v2
+        with:
+          client-id: ${{ secrets.AZURE_CLIENT_ID }}
+          tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+          subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
 
       - name: Terraform Init & Apply (Global Prod)
         working-directory: global-prod

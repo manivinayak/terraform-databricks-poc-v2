@@ -1,6 +1,11 @@
 # ---------------------------------------------------------
 # 1. Core Variables (These were missing/undeclared)
 # ---------------------------------------------------------
+variable "project_id" {
+  description = "The name of the project"
+  type        = string
+  default     = "kiewit-1"
+}
 variable "rg_databricks" {
   type        = string
   description = "The name of the resource group containing the Databricks workspace"
